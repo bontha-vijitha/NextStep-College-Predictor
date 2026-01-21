@@ -1,0 +1,105 @@
+1st py install
+2 add extensions like python and one more in vs code
+pip install pandas scikit-learn joblib streamlit
+Once models.py runs successfully and creates the .pkl files, you can then run your app:streamlit run app.py
+3 python -m pip install streamlit
+in vs cod 
+PS C:\Users\Vijitha\OneDrive\Documents\college_predictor> py -m streamlit run app.py
+
+      Welcome to Streamlit!
+
+      If you'd like to receive helpful onboarding emails, news, offers, promotions,
+      and the occasional swag, please enter your email address below. Otherwise,
+      leave this field blank.
+
+      Email:
+      Just press Enter on your keyboard. (You don't need to type an email address unless you want marketing emails from Streamlit).
+Wait a few seconds.
+Your default web browser (Chrome/Edge) should automatically open a new tab with your College Predictor app running!
+Note: Look at the PowerShell window after pressing Enter. It will show a URL like Local URL: http://localhost:8501. You can also click that link if the browser doesn't open automatically
+
+code enter
+Save it.
+Run py models.py again.
+Once that works, run your app:
+py -m streamlit run predictor_app.py
+4 Run this command to launch the website:
+py -m streamlit run predictor_app.py
+
+
+5  py -m pip install matplotlib for plots 
+
+
+
+
+to run the code:
+ py -m streamlit run predictor_app.py 
+
+Project Title:
+College Admission Prediction System using Machine Learning
+
+1. Project Overview
+The goal of this project is to assist students in predicting college admissions to premier Indian institutions (IITs and NITs). By analyzing historical admission trends, the system recommends the most suitable college and branch based on a student's entrance exam rank, caste category, and branch preference.
+
+2. The Problem
+College admissions in India are highly competitive and data-driven. Students must navigate through complex datasets involving:
+
+Opening & Closing Ranks: Which change every year.
+Quotas & Categories: GEN, OBC-NCL, SC, ST, EWS, and state quotas.
+Manual Challenges: Manually comparing these factors across hundreds of colleges is time-consuming and prone to errors.
+
+
+3. The Solution (Your App)
+I developed a Python-based web application using Streamlit. It provides two modes of assistance:
+
+Direct Search: A filter-based tool that lists all colleges where a student's rank meets the cutoff criteria.
+AI Prediction: A Machine Learning engine that learns from past data patterns to predict the best college for a specific profile.
+
+
+4. Data & Features
+Dataset: The system utilizes historical admission data including:
+Institute Name (e.g., IIT Madras, NIT Trichy).
+Program (e.g., Computer Science, Mechanical).
+Category (GEN, OBC, SC, ST).
+Ranks (Opening and Closing ranks).
+Preprocessing:
+Categorical text data (College Names, Categories) is converted into numerical values using Label Encoding so the ML models can understand it.
+The data is split into 80% Training and 20% Testing sets to validate performance.
+
+
+5. Machine Learning Algorithms Used
+I compared four different algorithms to identify the most accurate predictor:
+Decision Tree:
+How it works: Creates a flowchart of rules (e.g., "If Rank < 1000 AND Category = ST, then IIT Madras").
+Result: Fast and interpretable, but sometimes overfits (memorizes the data too closely).
+Random Forest Classifier (The Winner):
+How it works: Uses multiple decision trees and takes the majority vote.
+Result: Achieved the highest accuracy because it reduces overfitting and handles complex patterns effectively.
+K-Nearest Neighbors (KNN):
+How it works: Finds the data points in the set that are most "similar" (closest in value) to the user's input and recommends what those neighbors got.
+Result: Good performance, but sensitive to data scaling.
+Linear Regression:
+How it works: Tries to fit a straight line through the data to predict a value.
+Usage: Used experimentally to compare regression vs. classification. It was less effective for categorical predictions (predicting specific colleges) but helped validate the data trends.
+
+
+6. Evaluation Metrics
+To ensure the models are reliable, I didn't just check accuracy. I calculated a full Evaluation Matrix:
+
+Accuracy: The percentage of correct predictions overall.
+Precision: How many of the predicted positive cases were actually correct.
+Recall & F1-Score: Metrics that balance precision and recall, giving a better picture of performance on imbalanced categories (like SC/ST vs GEN).
+Mean Squared Error (MSE): Used specifically to measure the error in the Linear Regression model.
+Confusion Matrix: A visual chart that shows exactly where the models made mistakes (e.g., predicting "NIT Trichy" when it should have been "IIT Madras").
+
+7. Application Features (User Interface)
+The app is designed for accessibility:
+
+User Input: Enter Rank, Select Category, (Optional) Type Branch Name (e.g., "CSE").
+Smart Branch Prediction: If a user types "CSE", the AI specifically trains to ignore branches they don't like and only predicts the best Institute for "Computer Science".
+Visual Feedback: The results include a bar chart comparing the models and a table listing all available options.
+
+
+8. Conclusion
+This project successfully bridges the gap between complex admission data and student needs. By comparing Random Forest, Decision Tree, KNN, and Linear Regression,
+ the system identifies Random Forest as the superior model for this task. It empowers students to make data-driven decisions, reducing anxiety during the counseling process.
